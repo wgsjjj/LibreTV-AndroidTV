@@ -4,17 +4,15 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v3.0.38（2026-11-29）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.38)
+**当前版本：v3.0.44（2026-11-29）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.44)
 
 > **本次更新**
 >
-> - **聚焦更明显**：光标所在的按钮放大 8%（列表卡片 3%），配 2.5dp 高亮蓝边框和 8dp 抬升，深色背景下一眼可见
-> - **点线路不再丢焦点**：以前一点线路所有按钮就变灰、光标被收走，得从头按；现在光标留在原地，处理完可直接重试或左右换线
-> - **顶栏焦点闭环**：公告条按 ← 到左上角品牌胶囊，胶囊按 → 回公告
-> - **修复退出回焦**：收藏 / 历史 / 推送退出后光标会跑到「推荐」→ 现在稳稳回到刚点的那个功能键
-> - **详情秒开**：点卡片不再弹「正在找」干等，立刻进详情页，后台并行搜索，1~2 秒出线路
-> - **赛事页提速**：进入时暂停全部后台任务（台标预热、详情预取、榜单预取、域名预热），专注解析线路
-> - **嗅探缓存 60 秒**：同一条线路再点不用重跑；嗅探用的 WebView 不再加载图片，页面加载快 2~3 秒
+> - **搜索结果更全**：原来聚合搜索只问前 12 个站，配置里 27 个可搜站有一半从来没被搜过；现在全部参与
+> - **修复「同模板站点只显示一个」**：多组站点共用同一解析模板、靠参数区分，原来去重时被当成重复吃掉，现在全都认得出来
+> - **线路名显示成中文**：采集接口给的是英文代号（`dyttm3u8`、`ffm3u8`、`PAN1` 之类），现在映射成「电影天堂」「非凡」「盘1」等中文名，覆盖 40+ 常见来源，查不到的保持原样
+> - **订阅镜像提速**：三条镜像地址更新，旧地址自动迁移；探测由串行改并行，某条挂掉不再让你等满 8 秒×N
+> - **赛事页站点识别**：改按订阅归属判断，上游新增的站点能自动出现（之前靠名字匹配会漏）
 
 ## 功能一览
 
@@ -35,20 +33,20 @@
 
 ## 下载与安装
 
-**当前版本：[v3.0.38](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.38)**，发布于 2026-11-29。
+**当前版本：[v3.0.44](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.44)**，发布于 2026-11-29。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.38.apk`，或直接点：
-[下载 v3.0.38](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.38/WBOX-v3.0.38.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.44.apk`，或直接点：
+[下载 v3.0.44](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.44/WBOX-v3.0.44.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v3.0.38.apk
+adb install WBOX-v3.0.44.apk
 ```
 
-- 版本：`3.0.38`（versionCode `368`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`3.0.44`（versionCode `374`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`9281b7a7d3b6f4cd23e86e2edc4fc1a37bf6b6449e609247650068a83471279b`
-- 文件 SHA-256：`7f31b4cd380bd307aafe2a489eaba8e53e252a734a9d956df71414ded44afe83`
+- 文件 SHA-256：`2d1ffae0cd3e71cd527f374eee6276c9b5d07f72c2eaa73596d8e9050b9c4b91`
 
 > **✅ 签名与 v3.0.33 及之后的版本一致，可以直接覆盖安装**。
 > 只有从 v3.0.32 或更早的版本（debug 证书签名）升级时，才需要先卸载旧版。
