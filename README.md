@@ -4,7 +4,17 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v3.0.33（2026-11-28）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.33)
+**当前版本：v3.0.38（2026-11-29）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.38)
+
+> **本次更新**
+>
+> - **聚焦更明显**：光标所在的按钮放大 8%（列表卡片 3%），配 2.5dp 高亮蓝边框和 8dp 抬升，深色背景下一眼可见
+> - **点线路不再丢焦点**：以前一点线路所有按钮就变灰、光标被收走，得从头按；现在光标留在原地，处理完可直接重试或左右换线
+> - **顶栏焦点闭环**：公告条按 ← 到左上角品牌胶囊，胶囊按 → 回公告
+> - **修复退出回焦**：收藏 / 历史 / 推送退出后光标会跑到「推荐」→ 现在稳稳回到刚点的那个功能键
+> - **详情秒开**：点卡片不再弹「正在找」干等，立刻进详情页，后台并行搜索，1~2 秒出线路
+> - **赛事页提速**：进入时暂停全部后台任务（台标预热、详情预取、榜单预取、域名预热），专注解析线路
+> - **嗅探缓存 60 秒**：同一条线路再点不用重跑；嗅探用的 WebView 不再加载图片，页面加载快 2~3 秒
 
 ## 功能一览
 
@@ -25,23 +35,23 @@
 
 ## 下载与安装
 
-**当前版本：[v3.0.33](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.33)**，发布于 2026-11-28。
+**当前版本：[v3.0.38](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.38)**，发布于 2026-11-29。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.33.apk`，或直接点：
-[下载 v3.0.33](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.33/WBOX-v3.0.33.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.38.apk`，或直接点：
+[下载 v3.0.38](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.38/WBOX-v3.0.38.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v3.0.33.apk
+adb install WBOX-v3.0.38.apk
 ```
 
-- 版本：`3.0.33`（versionCode `363`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`3.0.38`（versionCode `368`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`9281b7a7d3b6f4cd23e86e2edc4fc1a37bf6b6449e609247650068a83471279b`
-- 文件 SHA-256：`9a0f35795d9ea37516853a128b22696bd3a2b6b34c5b20ca57bee2e43d05b2ba`
+- 文件 SHA-256：`7f31b4cd380bd307aafe2a489eaba8e53e252a734a9d956df71414ded44afe83`
 
-> **⚠️ 从 v3.0.33 起换成了新的正式签名证书**：与之前所有版本的签名都不一致，**升级前必须先卸载旧版**。
-> 卸载会清掉已添加的源与收藏，装好后重新添加即可。之后各版本签名保持稳定，可以直接覆盖安装。
+> **✅ 签名与 v3.0.33 及之后的版本一致，可以直接覆盖安装**。
+> 只有从 v3.0.32 或更早的版本（debug 证书签名）升级时，才需要先卸载旧版。
 
 ---
 
