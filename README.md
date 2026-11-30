@@ -4,16 +4,18 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v3.0.49（2026-11-30）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.49)
+**当前版本：v3.0.56（2026-11-30）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.56)
 
 > **本次更新**
 >
-> - **内置订阅链接全隐藏**：点播 / 赛事 / VIP 三条内置订阅在订阅页显示成「（内置订阅，已隐藏）」，一个字符都不露；你自己添加的第三方订阅仍原样显示
-> - **修复启用后按钮状态不变**：原来拉不到订阅地址就提前中断，启用状态没写进本地 —— 验证码明明是对的，界面却一直显示「开启」；现在校验通过就先记录启用
-> - **四条验证镜像**：Gitee 优先 + GitHub 三条备用，任意一条通就能拉（之前三条全在 GitHub，实测全部失效）
-> - **赛事页预热**：APP 启动 / 订阅刷新 / 进赛事页都会提前拉一遍（分类 → 直播中列表 → 每场线路），90 秒节流，点进去就是现成的
-> - **分类位置记忆**：从比赛详情返回不再跳回「直播中」，留在你刚才看的那个分类
-> - **赛事详情超时放宽**：25 秒 → 60 秒（部分场次的房间接口本身就要十几秒，之前会被掐断成「拿不到线路」）
+> - **赛事分类不再缺失**：部分站点（如「咖啡直播」）要拉好几页赛程才能算出完整分类，原来 15 秒超时经常被掐断，只出「直播中」「NBA」而英超不出现；现在超时放宽到 30 秒，且分类明显变少时自动重试一次 —— 判据是每个站自己的历史水平，不写死数字，只有两个分类的站点不会被误判
+> - **清除缓存能看见占了多少**：弹窗顶部直接显示可清理的占用大小，下面按类别列出明细（详情缓存 / 首页快照 / 图片缓存 / 引擎组件 / 临时文件）；清理完成后数字归零、按钮变「完成」
+> - **VIP 订阅刷新权限收敛**：TVBox 订阅页的「刷新全部」不再触碰 VIP 订阅（连地址都不改），VIP 只由「我的 → VIP 订阅」的开启 / 更新按钮刷新；开启 / 更新时会强制重新探测镜像，不再复用上次的缓存结果
+> - **订阅引擎内置**：2.6MB 的解析引擎打进安装包，开启 VIP 后省掉一次约 4.5 秒的下载；仅在你已开启 VIP 且版本匹配时生效
+> - **订阅镜像**：统一为 Gitee 优先 + jsDelivr 独立链路兜底，不再依赖单一 GitHub 代理生态
+> - **搜索更干净**：点播搜索不再把体育类站点算进去，少一次 8 秒的无效等待
+> - **修复点「停止」删不掉 VIP 订阅**
+
 
 ## 功能一览
 
@@ -34,18 +36,18 @@
 
 ## 下载与安装
 
-**当前版本：[v3.0.49](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.49)**，发布于 2026-11-30。
+**当前版本：[v3.0.56](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.56)**，发布于 2026-11-30。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.49.apk`，或直接点：
-[下载 v3.0.49](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.49/WBOX-v3.0.49.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.56.apk`，或直接点：
+[下载 v3.0.56](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.56/WBOX-v3.0.56.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v3.0.49.apk
+adb install WBOX-v3.0.56.apk
 ```
 
-- 版本：`3.0.49`（versionCode `379`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`3.0.56`（versionCode `386`），约 33 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`9281b7a7d3b6f4cd23e86e2edc4fc1a37bf6b6449e609247650068a83471279b`
 - 文件 SHA-256：`c7871181e7d55e6d23e947cf7a69fdc85419a711375d5a986a24d9d7d9991caf`
 
