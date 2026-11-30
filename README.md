@@ -4,17 +4,14 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v3.0.56（2026-11-30）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.56)
+**当前版本：v3.0.58（2026-11-30）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.58)
 
 > **本次更新**
 >
-> - **赛事分类不再缺失**：部分站点（如「咖啡直播」）要拉好几页赛程才能算出完整分类，原来 15 秒超时经常被掐断，只出「直播中」「NBA」而英超不出现；现在超时放宽到 30 秒，且分类明显变少时自动重试一次 —— 判据是每个站自己的历史水平，不写死数字，只有两个分类的站点不会被误判
-> - **清除缓存能看见占了多少**：弹窗顶部直接显示可清理的占用大小，下面按类别列出明细（详情缓存 / 首页快照 / 图片缓存 / 引擎组件 / 临时文件）；清理完成后数字归零、按钮变「完成」
-> - **VIP 订阅刷新权限收敛**：TVBox 订阅页的「刷新全部」不再触碰 VIP 订阅（连地址都不改），VIP 只由「我的 → VIP 订阅」的开启 / 更新按钮刷新；开启 / 更新时会强制重新探测镜像，不再复用上次的缓存结果
-> - **订阅引擎内置**：2.6MB 的解析引擎打进安装包，开启 VIP 后省掉一次约 4.5 秒的下载；仅在你已开启 VIP 且版本匹配时生效
-> - **订阅镜像**：统一为 Gitee 优先 + jsDelivr 独立链路兜底，不再依赖单一 GitHub 代理生态
-> - **搜索更干净**：点播搜索不再把体育类站点算进去，少一次 8 秒的无效等待
-> - **修复点「停止」删不掉 VIP 订阅**
+> - **修复部分直播线路「官网能播、App 播不了」**：咖啡直播的流 CDN 用请求语言头做防盗链，带中文 `Accept-Language` 才放行，播放器默认不发 —— 现在统一补上；顺带修了「体育线路的请求头算好之后只写日志、没交给播放器」这个老问题
+> - **赛事分类不再只出一个「直播中」**：启动预热不再把残缺结果写进缓存（原来一次冷启动会锁住 10 分钟）；同一站点并发请求合并；缓存里的分类明显变少时丢弃重拉
+> - **详情页看长片退出全屏不再重新加载**：缓存 5 分钟 → 2 小时，不再「满 24 条整表清空」而是逐出最久未用的；正在看的那部片受保护；从全屏返回不再闪「正在读这个站的详情…」
+> - **提示更准确**：线路只有一条且已失效时，说清是上游问题，不让你反复点「换一条试试」
 
 
 ## 功能一览
@@ -36,18 +33,18 @@
 
 ## 下载与安装
 
-**当前版本：[v3.0.56](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.56)**，发布于 2026-11-30。
+**当前版本：[v3.0.58](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.58)**，发布于 2026-11-30。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.56.apk`，或直接点：
-[下载 v3.0.56](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.56/WBOX-v3.0.56.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.58.apk`，或直接点：
+[下载 v3.0.58](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.58/WBOX-v3.0.58.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v3.0.56.apk
+adb install WBOX-v3.0.58.apk
 ```
 
-- 版本：`3.0.56`（versionCode `386`），约 33 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`3.0.58`（versionCode `388`），约 33 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`9281b7a7d3b6f4cd23e86e2edc4fc1a37bf6b6449e609247650068a83471279b`
 - 文件 SHA-256：`c7871181e7d55e6d23e947cf7a69fdc85419a711375d5a986a24d9d7d9991caf`
 
