@@ -4,15 +4,16 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v3.0.44（2026-11-29）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.44)
+**当前版本：v3.0.49（2026-11-30）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.49)
 
 > **本次更新**
 >
-> - **搜索结果更全**：原来聚合搜索只问前 12 个站，配置里 27 个可搜站有一半从来没被搜过；现在全部参与
-> - **修复「同模板站点只显示一个」**：多组站点共用同一解析模板、靠参数区分，原来去重时被当成重复吃掉，现在全都认得出来
-> - **线路名显示成中文**：采集接口给的是英文代号（`dyttm3u8`、`ffm3u8`、`PAN1` 之类），现在映射成「电影天堂」「非凡」「盘1」等中文名，覆盖 40+ 常见来源，查不到的保持原样
-> - **订阅镜像提速**：三条镜像地址更新，旧地址自动迁移；探测由串行改并行，某条挂掉不再让你等满 8 秒×N
-> - **赛事页站点识别**：改按订阅归属判断，上游新增的站点能自动出现（之前靠名字匹配会漏）
+> - **内置订阅链接全隐藏**：点播 / 赛事 / VIP 三条内置订阅在订阅页显示成「（内置订阅，已隐藏）」，一个字符都不露；你自己添加的第三方订阅仍原样显示
+> - **修复启用后按钮状态不变**：原来拉不到订阅地址就提前中断，启用状态没写进本地 —— 验证码明明是对的，界面却一直显示「开启」；现在校验通过就先记录启用
+> - **四条验证镜像**：Gitee 优先 + GitHub 三条备用，任意一条通就能拉（之前三条全在 GitHub，实测全部失效）
+> - **赛事页预热**：APP 启动 / 订阅刷新 / 进赛事页都会提前拉一遍（分类 → 直播中列表 → 每场线路），90 秒节流，点进去就是现成的
+> - **分类位置记忆**：从比赛详情返回不再跳回「直播中」，留在你刚才看的那个分类
+> - **赛事详情超时放宽**：25 秒 → 60 秒（部分场次的房间接口本身就要十几秒，之前会被掐断成「拿不到线路」）
 
 ## 功能一览
 
@@ -33,20 +34,20 @@
 
 ## 下载与安装
 
-**当前版本：[v3.0.44](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.44)**，发布于 2026-11-29。
+**当前版本：[v3.0.49](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v3.0.49)**，发布于 2026-11-30。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.44.apk`，或直接点：
-[下载 v3.0.44](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.44/WBOX-v3.0.44.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v3.0.49.apk`，或直接点：
+[下载 v3.0.49](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v3.0.49/WBOX-v3.0.49.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v3.0.44.apk
+adb install WBOX-v3.0.49.apk
 ```
 
-- 版本：`3.0.44`（versionCode `374`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`3.0.49`（versionCode `379`），约 30 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`9281b7a7d3b6f4cd23e86e2edc4fc1a37bf6b6449e609247650068a83471279b`
-- 文件 SHA-256：`2d1ffae0cd3e71cd527f374eee6276c9b5d07f72c2eaa73596d8e9050b9c4b91`
+- 文件 SHA-256：`c7871181e7d55e6d23e947cf7a69fdc85419a711375d5a986a24d9d7d9991caf`
 
 > **✅ 签名与 v3.0.33 及之后的版本一致，可以直接覆盖安装**。
 > 只有从 v3.0.32 或更早的版本（debug 证书签名）升级时，才需要先卸载旧版。
