@@ -4,12 +4,14 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.1.5（2026-12-07）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.5)
+**当前版本：v4.1.7（2026-12-07）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.7)
 
 > **本次更新**
 >
-> - **搜索明显变快**：并发不再按设备内存分档（2GB 盒子原来只有 3 路），所有设备统一 6 路。同时还修掉一个隐藏上限——搜索线程池原先只有 4 条线程，信号量给 6 实际也只能跑 4 个站，现在两边对齐到 6
-> - **返回键路径修正**：搜索结果页按返回现在只退一层回到搜索页（关键词保留），不再直接跳回主页。完整链路 主页 → 搜索页 → 结果页 → 详情 → 播放，逐层原路退回
+> - **修掉「一条线路放不出来，全部线路都播不了」**：点播换地址失败时不再把失效页当成有效地址缓存，会自动作废并往下一条线路重试；播放中途失败也会清掉坏地址，不用再退出重进详情页
+> - **切换站点有提示了**：切成功会提示「已切换到 XX 站」；站点没分类、切不过去时会明确提示并保持原站点，不再出现「选了没反应」的情况
+> - **手机端同步修掉**：换地址失败时清掉坏缓存，避免退回详情页换线路仍命中死链
+> - 承接 v4.1.6：搜索并发统一 6 路、返回键逐层退回
 >
 > 与 v4.1.4 同签名，可直接覆盖安装；从 v3.0.58 及更早版本升级仍需先卸载（见下方说明）。
 
@@ -32,31 +34,31 @@
 
 ## 下载与安装
 
-**当前版本：[v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.5)**，发布于 2026-12-07。
+**当前版本：[v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.7)**，发布于 2026-12-07。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.1.5.apk`，或直接点：
-[下载 v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.1.5/WBOX-v4.1.5.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.1.7.apk`，或直接点：
+[下载 v4.1.7](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.1.7/WBOX-v4.1.7.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.1.5.apk
+adb install WBOX-v4.1.7.apk
 ```
 
-- 版本：`4.1.5`（versionCode `424`），约 27.8 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.1.7`（versionCode `426`），约 27.8 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`26bf5396ce3edf3edabb491d15edc18a5f4e9a1c9b1477e89ef8ef263f8d2080`
+- 文件 SHA-256：`e21968f6be292dd5a966b7afe12924b97d33f7757ce5f854e1a0a7109a8da91f`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.1.5.apk
+> adb install WBOX-v4.1.7.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
-> v4.1.4 / v4.1.5 之间可以正常覆盖安装。
+> v4.1.4 之后的版本之间可以正常覆盖安装。
 
 ---
 
