@@ -4,20 +4,14 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.1.4（2026-12-06）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.4)
+**当前版本：v4.1.5（2026-12-07）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.5)
 
 > **本次更新**
 >
-> - **修掉「首次启动莫名退出」**：内置引擎从别人编译好的混淆 dex 换成源码编译，彻底移除了 779 处绕过 GC 写屏障的 `Unsafe` 调用——这是启动一会儿就闪退的根本原因，从 4.0.4 一直拖到 4.0.20 都没解决
-> - **无感连播真的能用了**：以前播完一集就提示「已经是最后一集」，其实画面已经进了下一集，只是界面不知道自己到了第几集。现在能一路接下去
-> - **左上角显示「片名 + 集数」**：按菜单键亮 6 秒，暂停时也显示
-> - **播放记录不再错片**：以前看第 2 集退出后，历史记的是「第 2 集的名字 + 第 1 集的地址」，下次点进去打开错集
-> - **切线路可以「抢」了**：上一条线路还在加载时点第二条不再被无声丢弃；卡住时也会显示「已等 N 秒」而不是一直「连接中」
-> - **体育线路连点不再崩溃**，返回键在体育详情页 / 点播详情页恢复正常（以前完全没反应）
-> - **进详情页不再黑屏等图**：沿用列表页那张已缓存的海报，进去立刻有画面
-> - **加 baseline profile**：冷启动和首屏明显更快（99 分位 200ms → 48ms）
+> - **搜索明显变快**：并发不再按设备内存分档（2GB 盒子原来只有 3 路），所有设备统一 6 路。同时还修掉一个隐藏上限——搜索线程池原先只有 4 条线程，信号量给 6 实际也只能跑 4 个站，现在两边对齐到 6
+> - **返回键路径修正**：搜索结果页按返回现在只退一层回到搜索页（关键词保留），不再直接跳回主页。完整链路 主页 → 搜索页 → 结果页 → 详情 → 播放，逐层原路退回
 >
-> ⚠️ **这一版换了签名证书**（原来那把密钥已丢失，无法继续沿用）。Android 不允许签名不同的覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**，卸载会清掉你已配置的订阅源，需要重新添加。之后版本之间就可以正常覆盖了。
+> 与 v4.1.4 同签名，可直接覆盖安装；从 v3.0.58 及更早版本升级仍需先卸载（见下方说明）。
 
 ## 功能一览
 
@@ -38,31 +32,31 @@
 
 ## 下载与安装
 
-**当前版本：[v4.1.4](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.4)**，发布于 2026-12-06。
+**当前版本：[v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.5)**，发布于 2026-12-07。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.1.4.apk`，或直接点：
-[下载 v4.1.4](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.1.4/WBOX-v4.1.4.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.1.5.apk`，或直接点：
+[下载 v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.1.5/WBOX-v4.1.5.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.1.4.apk
+adb install WBOX-v4.1.5.apk
 ```
 
-- 版本：`4.1.4`（versionCode `423`），约 27.8 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.1.5`（versionCode `424`），约 27.8 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`726436aa4ffe214cb5e9c7dae92802b73eeee85f4bbe2884d433ab7e6ae576ac`
+- 文件 SHA-256：`26bf5396ce3edf3edabb491d15edc18a5f4e9a1c9b1477e89ef8ef263f8d2080`
 
-> ⚠️ **v4.1.4 换了签名证书**（原来那把密钥已丢失，无法继续沿用）。
+> ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.1.4.apk
+> adb install WBOX-v4.1.5.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
-> v4.1.4 之后的版本之间可以正常覆盖安装。
+> v4.1.4 / v4.1.5 之间可以正常覆盖安装。
 
 ---
 
