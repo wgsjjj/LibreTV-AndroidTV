@@ -34,7 +34,7 @@
 
 ## 下载与安装
 
-**当前版本：[v4.1.5](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.7)**，发布于 2026-12-07。
+**当前版本：[v4.1.7](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.1.7)**，发布于 2026-12-07。
 
 在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.1.7.apk`，或直接点：
 [下载 v4.1.7](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.1.7/WBOX-v4.1.7.apk)。
