@@ -4,17 +4,15 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.10（2026-12-08）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.10)
+**当前版本：v4.2.13（2026-12-08）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.13)
 
 > **本次更新**
 >
-> - **手机端主页按站点重构**：加了 TVBox 订阅后，首页变成「全宽大海报 + 站点分类 + 3 列海报网格」，左上角直接显示当前站点、点一下就能换站；没加订阅时还是原来的豆瓣主页
-> - **切页面不再重新加载**：站点首页做了会话级缓存，首页 ↔ 直播 ↔ 我的 ↔ 详情页来回切都是零请求、零闪屏，滚动位置也停在原处
-> - **手机端播放页重做**：全屏页按「中间三键 + 进度条嵌在画面里 + 右侧锁定/旋转」重排；新增锁屏防误触，竖屏看短剧可以整屏滑动切集
-> - **无感连播**：手机端对齐电视端的做法，提前把下一集直链排进播放队列，一集播完直接接上，不再黑一下重建解码器
-> - **投屏入口**：详情页加了投屏图标，投屏中变绿，再点一下停止投屏、画面交回手机
-> - **海报更清晰**：优先取 TMDB 高清图、失败退豆瓣大图，顺手把评分补上
-> - 承接 v4.1.8：点播死链自动换线、站点切换提示、手机端失败清缓存
+> - **修掉主页分类「先跳回第一个再切回来」**：从详情页返回时不再闪一下第一个分类的中转画面，第一帧就是刚才那一栏
+> - **记住你看的分类**：分类选择落了盘，切到直播 / 我的再回来、甚至杀掉 App 重开，都还停在同一栏
+> - **站点不再来回漂**：首次探测到的站点会被钉住，不会因为一次网络超时就换到别的站（换站等于整套分类编号都变）
+> - 顺带修好：回主页不再闪「正在读取站点首页」、网格停在原来滚到的位置、分类行定位到选中项而不是滚回最左边
+> - 承接 v4.2.10：手机端主页按站点重构、播放页重做、无感连播、投屏入口、TMDB 高清海报
 >
 > 与 v4.1.4 同签名，可直接覆盖安装；从 v3.0.58 及更早版本升级仍需先卸载（见下方说明）。
 
@@ -37,27 +35,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.10](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.10)**，发布于 2026-12-08。
+**当前版本：[v4.2.13](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.13)**，发布于 2026-12-08。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.10.apk`，或直接点：
-[下载 v4.2.10](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.10/WBOX-v4.2.10.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.13.apk`，或直接点：
+[下载 v4.2.13](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.13/WBOX-v4.2.13.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.10.apk
+adb install WBOX-v4.2.13.apk
 ```
 
-- 版本：`4.2.10`（versionCode `439`），约 27.9 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.13`（versionCode `442`），约 27.9 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`c94c45fa276b0dea98dc855685c4c631a079f045cfa80281225497e754bbad81`
+- 文件 SHA-256：`54f53b746e38aaf5cdece1e093a628c1bcd9406d083ac7daf8b0dabf68c9b0ad`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.10.apk
+> adb install WBOX-v4.2.13.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
