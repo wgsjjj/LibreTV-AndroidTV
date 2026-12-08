@@ -4,15 +4,18 @@
 
 适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.15（2026-12-08）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.15)
+**当前版本：v4.2.16（2026-12-09）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.16)
 
 > **本次更新**
 >
-> - **点播播放页加了画面切换**：底栏「倍速」后面多一颗 `原始` / `裁切`
->   - `原始` 整幅按原始比例显示，比例对不上就留黑边，字幕和台标全在
->   - `裁切` 等比放大铺满屏幕，超出的边切掉 —— 16:9 的片子放到全面屏上不再有上下两条大黑边
->   - 按钮显示当前模式，切到裁切时文字变琥珀色；按一次就记住，切集、重进、重开 App 都不变
-> - 只对点播生效，直播页用自己的显示模式，不掺和
+> - **手机点播页的画面显示扩到六档**，跟 TV 端共用同一份模式表：
+>   - **原始** 按片源比例整幅显示，比例不符就留黑边
+>   - **填充** 拉伸铺满，画面会变形（4:3 老片拉满 16:9 屏就是这档）
+>   - **裁剪** 等比放大铺满，切掉超出的边，不变形
+>   - **4:3 / 16:9 / 2.35:1** 强制按指定比例排版
+> - 底栏那颗按钮显示当前档名，非「原始」时高亮；点开是向上展开的六档菜单，不压暗画面
+> - 选择落盘，切集 / 退出重进 / 重启 App 都保持；4.2.15 选过「裁切」的自动迁移到「裁剪」
+> - 只对点播生效，直播页用自己的显示模式
 > - 承接 v4.2.14：海思等老固件「点播放直接崩」（系统自带旧版 Guava 顶掉 media3 依赖）已修
 >
 > 与 v4.1.4 同签名，v4.1.4 及之后版本可直接覆盖安装；从 v3.0.58 及更早版本升级仍需先卸载（见下方说明）。
@@ -36,27 +39,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.15](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.15)**，发布于 2026-12-08。
+**当前版本：[v4.2.16](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.16)**，发布于 2026-12-09。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.15.apk`，或直接点：
-[下载 v4.2.15](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.15/WBOX-v4.2.15.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.16.apk`，或直接点：
+[下载 v4.2.16](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.16/WBOX-v4.2.16.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.15.apk
+adb install WBOX-v4.2.16.apk
 ```
 
-- 版本：`4.2.15`（versionCode `444`），约 26.7 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.16`（versionCode `445`），约 26.7 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`b899d6507a99d5ed5740e420bbf0ec694e6a2f2bfe4a45e1abf4b1f2dbed06ae`
+- 文件 SHA-256：`24d7800e5401d37b079437feddec775868b9746e02203a0c443f3eb16ad01592`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.15.apk
+> adb install WBOX-v4.2.16.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
