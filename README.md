@@ -2,19 +2,18 @@
 
 安卓电视盒子 / 智能电视上的影视聚合客户端，原生 Kotlin + Jetpack Compose 实现，专为遥控器操作设计。
 
-适配 Android 5.0 及以上；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
+适配 Android 7.0 及以上（minSdk 24）；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.41（2026-12-09）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.41)
+**当前版本：v4.2.140（2026-12-15）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.140)
 
 > **本次更新**
 >
-> - **修了一个严重的换片 bug**：上一部在播时换另一部、选同一条线路，放出来还是上一部。原因是播放地址缓存的三段 key 里没有片子身份，两部片的第一集 key 完全一致；现在 key 带上片 id，旧缓存整体失效
-> - **主页海报不再空白**：采集站的列表接口不返回封面字段，条目连请求都发不出去；改成「同源详情 → 豆瓣 → TMDB」三级兜底
-> - **新增浅色主题**：跟随系统 / 浅色 / 深色三档，手机端全部页面适配；切换时旧界面从屏幕正中圆形扩散退场
-> - **手机端交互动效**：按钮按压回弹、果冻开关、收藏迸星、底部胶囊亮块滑动；「清空观看历史」改成按住 1.2 秒，避免误点
-> - **收藏与历史列表改版**：横向大图行、按「今天 / 更早」分组；**左滑删除**分三段（滑不到 88dp 弹回 / 滑过就吸附露出删除键、点它才删 / 滑过一半或快速甩出直接删），删除时整行碎成粒子散开，底部浮出 4 秒撤销条
-> - **我的页面**改成分组卡片，每行带图标底板，看着像按钮而不是一列文字
-> - 播放进度条：走过的段落改主题蓝，缓冲保持白色
+> - **央视频（CMG）直播改成原生播放**：不再经过 WebView + 网页播放器，ExoPlayer 直接吃 m3u8 直链。手机竖屏小窗 / 全屏、电视端全部生效，切换更快、不卡顿，也不再养一个浏览器内核
+> - **直链签名搬进 APK 本地**：原来网页里做的六段签名链用 Kotlin 重写，其中 wasm 签名器用纯 JVM 的 Chicory 直接跑，不依赖网页 JS；兼容 Android 7
+> - **加密分片本地解密**：`libcmg_decrypt.so` 逐 NAL 解密，解密后的 TS 按原包位写回（变长 NAL 会重建 PES、补 adaptation 填充、重算连续计数器）
+> - **修掉两个让加密台「有声音没画面 / 只出首帧」的码流 bug**：一是每个 NAL 末尾 3 字节被切掉，二是 NAL 起始码被统一改成长度不对的 4 字节；修完手机和电视都能正常出画
+> - 旧 WebView 播放保留做兜底：设备缺少 native 库或不支持时自动回落
+> - 保留此前 4.2.73–4.2.139 的画质设置、手机端界面与连播等改进
 >
 > 与 v4.1.4 同签名，v4.1.4 及之后版本可直接覆盖安装；从 v3.0.58 及更早版本升级仍需先卸载（见下方说明）。
 
@@ -37,27 +36,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.41](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.41)**，发布于 2026-12-09。
+**当前版本：[v4.2.140](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.140)**，发布于 2026-12-15。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.41.apk`，或直接点：
-[下载 v4.2.41](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.41/WBOX-v4.2.41.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.140.apk`，或直接点：
+[下载 v4.2.140](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.140/WBOX-v4.2.140.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.41.apk
+adb install WBOX-v4.2.140.apk
 ```
 
-- 版本：`4.2.41`（versionCode `470`），约 26.8 MB，Android 5.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.140`（versionCode `569`），约 28.6 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`82a085af9a760c878fd2ff6288440016db3f8f5f5516cf39e62639ed425f557d`
+- 文件 SHA-256：`004e2098e6c189a90a3560eab91abfdb1350d003805a23fae9616014e5f50d0b`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.41.apk
+> adb install WBOX-v4.2.140.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
