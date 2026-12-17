@@ -4,15 +4,15 @@
 
 适配 Android 7.0 及以上（minSdk 24）；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.157（2026-12-17）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.157)
+**当前版本：v4.2.158（2026-12-17）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.158)
 
 > **本次更新**
 >
-> - **央视频直播过滤 CGTN / VIP 台**：内置频道表不再显示 CGTN 系列（6 个）和 VIP 台（13 个），也不再后台铸链 / 预热 / 解密，保留 46 个可播频道（21 央视 + 25 卫视）
-> - **手机端「其他资源站」改为手动换源**：进详情页不再自动并发搜索其他站，只铺上次缓存；标题右侧新增加大的「换源」按钮，点了才搜，可反复重搜，过期回调自动丢弃
-> - **播放失败自动换线路**：地址拿到但一直没有画面（重建 Surface、换播放器实例重试仍无首帧）时自动切到下一条未淘汰的线路并保留当前集，出首帧后淘汰记录清零
-> - **坏地址不再被缓存**：站点返回密文串当 url 时识别为不可播放并作废缓存，改走嗅探 / 解析兜底，不再对着死地址一直转圈
-> - 保留 v4.2.153 的手机 jar 站点分类修复、v4.2.152 的画面三档与选站按订阅顺序等改进
+> - **站点分类显示不全修复**：按蜂蜜（FongMi/TVBox）通用行为对齐，不再按 type_id 单独去重，同一分类 id 下的不同分类名全部保留；订阅更新后（jar 变更）自动失效旧分类缓存并重新拉取
+> - **站点分类始终以新订阅为准**：分类缓存绑定当前订阅 jar 签名（md5），订阅切换或更新后旧缓存不再复用，后台刷新会清空旧分类与首页数据
+> - **手机端分类栏优化**：分类标签改为自动换行流式布局，分类变多也能全部看到；切站后按「分类 id + 名称」精确还原上次选中的分类
+> - **首页分类栏可横向滚动**：电视端分类行支持横向滑动，分类再多也不挤在一起
+> - 保留 v4.2.157 的央视频过滤 CGTN/VIP、手机端手动换源按钮等改进
 >
 > 与 v4.1.4 之后版本同签名，可直接覆盖安装（v3.0.58 及更早版本仍需先卸载）。
 
@@ -35,27 +35,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.157](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.157)**，发布于 2026-12-17。
+**当前版本：[v4.2.158](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.158)**，发布于 2026-12-17。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.157.apk`，或直接点：
-[下载 v4.2.157](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.157/WBOX-v4.2.157.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.158.apk`，或直接点：
+[下载 v4.2.158](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.158/WBOX-v4.2.158.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.157.apk
+adb install WBOX-v4.2.158.apk
 ```
 
-- 版本：`4.2.157`（versionCode `586`），约 28.6 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.158`（versionCode `587`），约 28.6 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`ee9161b714eff080a234ab0e9967e08107fa6c3661cdd88749df6bb0693e7710`
+- 文件 SHA-256：`0245f21fcacd5e0968793841cdfb7cd83c1055453ad2ea62bdd023a608dddc10`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.157.apk
+> adb install WBOX-v4.2.158.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
