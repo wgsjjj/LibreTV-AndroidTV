@@ -4,18 +4,18 @@
 
 适配 Android 7.0 及以上（minSdk 24）；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.165（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.165)
+**当前版本：v4.2.166（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.166)
 
 > **本次更新**
 >
-> - 1. **填充模式画面不变（看起来和适应一样）**
-> - 部分机型（MTK 硬解 + TextureView 路径）在 media3 的 FILL 模式下只把内容容器拉满，解码器仍按片源比例在容器内加黑边，显示效果与「适应」相同；
-> - 现在「填充」改为先按片源比例排版，再在视图层做横向/纵向缩放把画面真正拉满容器，不再依赖解码器是否拉伸；
-> - 适应、裁剪逻辑不变；16:9 屏幕播放 16:9 片源时缩放置 1，表现不变；
-> - 「画面实测」日志补充 `期望frameMode / scale` 字段，便于确认填充是否生效。
+> - 1. **TV 端选项面板确认键误触发「上一集」**
+> - 在播放页打开「显示模式（适应 / 填充 / 裁剪）」等选项面板后按 OK 确认，会顺带切到上一集；
+> - 原因是面板在按键按下时就关闭并把焦点还给功能栏第一个按钮「上一集」，随后的松键事件被该按钮当成一次点击；
+> - 现在确认改在松键时生效，按下与松开都会在面板内消化，不再漏给功能栏按钮；返回键同样处理；
+> - 倍速、解码、线路、直播源等所有选项面板一并生效（央视频 TV 界面共用同一面板也一并修复）。
 > - 包名：com.wbox.tv
-> - versionCode：594
-> - versionName：4.2.165
+> - versionCode：595
+> - versionName：4.2.166
 > - 签名：CN=WBOX（与之前一致，可直接覆盖安装，保留站点、设置与播放记录）
 >
 > 与 v4.1.4 之后版本同签名，可直接覆盖安装（v3.0.58 及更早版本仍需先卸载）。
@@ -39,27 +39,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.165](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.165)**，发布于 2026-12-18。
+**当前版本：[v4.2.166](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.166)**，发布于 2026-12-18。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.165.apk`，或直接点：
-[下载 v4.2.165](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.165/WBOX-v4.2.165.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.166.apk`，或直接点：
+[下载 v4.2.166](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.166/WBOX-v4.2.166.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.165.apk
+adb install WBOX-v4.2.166.apk
 ```
 
-- 版本：`4.2.165`（versionCode `594`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.166`（versionCode `595`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`d843b0afb86421340100ae544969b1b565e2cd1eea2a911453f20e9ffb21a620`
+- 文件 SHA-256：`8928ec754eb1cb4bdd54660dc7b74501bf94e2a4d59372ff350b2642674041f4`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.165.apk
+> adb install WBOX-v4.2.166.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
