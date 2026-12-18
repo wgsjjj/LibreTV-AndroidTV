@@ -4,13 +4,23 @@
 
 适配 Android 7.0 及以上（minSdk 24）；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.163（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.163)
+**当前版本：v4.2.164（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.164)
 
 > **本次更新**
 >
-> - **修复画面尺寸三档（适应/填充/裁剪）切换无效的根因**：此前切档日志里视频比例一直是 0（`target=0.0 raw=0.0`），PlayerView 拿不到视频尺寸，`setAspectRatio` 从未执行，三档全部按铺满处理；现在 `PlayerController` 收到片源格式时同步把宽高与像素宽高比记入 `VideoGeometry`，`applyResize` 读不到 `player.videoSize` 时用它兜底算比例，确保三档缩放真正生效；同时修正视频尺寸变化监听「先记账后挂载」失败后被永久锁死的问题，并在首帧渲染完成、播放回到就绪时按当前档位重新应用
-> - **修复慢源被误判「线路不可用」自动跳过**：详情页「画面看门狗」改为按播放进展判断——只要出了首帧、进度在走或缓冲还在增长就一直等（最长 45 秒），连续 6 秒毫无进展才重建 Surface，重建后与换实例后同样按进展等，换线前再确认一次是否已在播；「首帧看门狗」在重解析返回后及自动换线前先复查是否已恢复播放（在播且无报错）再决定，不再抢在播放器内部重试成功前把线路判死
-> - 保留 v4.2.162 的首帧/READY 兜底重应用、v4.2.161 的从播放历史进详情页自动续播、v4.2.160 的双端无感连播后播放历史同步当前集、v4.2.159 的分类栏单行横滑与 jar 校验等改进
+> - 1. **重新点击集数强制重新获取播放地址**
+> - 手动点选集 / 继续播放 / 上一集 / 下一集 / 切线路时，不再使用本地缓存的旧播放地址，直接向站点重新获取并覆盖缓存；
+> - 缓存里的 CDN 直链有有效期，部分影片用旧缓存地址会播不出来，重新点一次即可拿到新地址；
+> - 自动续播、自动连播、下一集预取、自动换线仍走缓存，保持秒播；播放失败后自动重解析也会绕过缓存，避免拿回同一条失效地址。
+> - 手机详情页、手机全屏播放页、TV 端详情页与播放页均已覆盖（手机全屏选集面板里重新点当前正在播的那一集也会重新获取地址并重起）。
+> - 2. **画面尺寸三档（适应 / 填充 / 裁剪）防覆盖加固**
+> - 修复切换档位后被迟到的「首帧 / 就绪」回调按旧档位覆盖回去、导致选择填充画面没变化的问题；
+> - 每次应用档位同步记录当前档位，不再依赖可能过期的标记；已离开页面的旧播放视图自动摘除监听，不再产生幽灵调用；
+> - 应用后 450ms 记录一条「画面实测」日志（档位 / 期望模式 / 实际模式 / 尺寸），模式被改回时自动重设。
+> - 包名：com.wbox.tv
+> - versionCode：593
+> - versionName：4.2.164
+> - 签名：CN=WBOX（与之前一致，可直接覆盖安装，保留站点、设置与播放记录）
 >
 > 与 v4.1.4 之后版本同签名，可直接覆盖安装（v3.0.58 及更早版本仍需先卸载）。
 
@@ -33,27 +43,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.163](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.163)**，发布于 2026-12-18。
+**当前版本：[v4.2.164](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.164)**，发布于 2026-12-18。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.163.apk`，或直接点：
-[下载 v4.2.163](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.163/WBOX-v4.2.163.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.164.apk`，或直接点：
+[下载 v4.2.164](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.164/WBOX-v4.2.164.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.163.apk
+adb install WBOX-v4.2.164.apk
 ```
 
-- 版本：`4.2.163`（versionCode `592`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.164`（versionCode `593`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`412b244877856a16bad4a7750da1e2eaff51d4325a4624f1fe88b8fc192cb42e`
+- 文件 SHA-256：`241d15c6a2d3a071c8b88094e1284d259ab317f2d1ad26efb44367574422bf86`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.163.apk
+> adb install WBOX-v4.2.164.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
