@@ -4,22 +4,18 @@
 
 适配 Android 7.0 及以上（minSdk 24）；手机、平板也能装，手机上自动切换竖屏触屏界面，横过来自动全屏。
 
-**当前版本：v4.2.164（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.164)
+**当前版本：v4.2.165（2026-12-18）** · [前往下载](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.165)
 
 > **本次更新**
 >
-> - 1. **重新点击集数强制重新获取播放地址**
-> - 手动点选集 / 继续播放 / 上一集 / 下一集 / 切线路时，不再使用本地缓存的旧播放地址，直接向站点重新获取并覆盖缓存；
-> - 缓存里的 CDN 直链有有效期，部分影片用旧缓存地址会播不出来，重新点一次即可拿到新地址；
-> - 自动续播、自动连播、下一集预取、自动换线仍走缓存，保持秒播；播放失败后自动重解析也会绕过缓存，避免拿回同一条失效地址。
-> - 手机详情页、手机全屏播放页、TV 端详情页与播放页均已覆盖（手机全屏选集面板里重新点当前正在播的那一集也会重新获取地址并重起）。
-> - 2. **画面尺寸三档（适应 / 填充 / 裁剪）防覆盖加固**
-> - 修复切换档位后被迟到的「首帧 / 就绪」回调按旧档位覆盖回去、导致选择填充画面没变化的问题；
-> - 每次应用档位同步记录当前档位，不再依赖可能过期的标记；已离开页面的旧播放视图自动摘除监听，不再产生幽灵调用；
-> - 应用后 450ms 记录一条「画面实测」日志（档位 / 期望模式 / 实际模式 / 尺寸），模式被改回时自动重设。
+> - 1. **填充模式画面不变（看起来和适应一样）**
+> - 部分机型（MTK 硬解 + TextureView 路径）在 media3 的 FILL 模式下只把内容容器拉满，解码器仍按片源比例在容器内加黑边，显示效果与「适应」相同；
+> - 现在「填充」改为先按片源比例排版，再在视图层做横向/纵向缩放把画面真正拉满容器，不再依赖解码器是否拉伸；
+> - 适应、裁剪逻辑不变；16:9 屏幕播放 16:9 片源时缩放置 1，表现不变；
+> - 「画面实测」日志补充 `期望frameMode / scale` 字段，便于确认填充是否生效。
 > - 包名：com.wbox.tv
-> - versionCode：593
-> - versionName：4.2.164
+> - versionCode：594
+> - versionName：4.2.165
 > - 签名：CN=WBOX（与之前一致，可直接覆盖安装，保留站点、设置与播放记录）
 >
 > 与 v4.1.4 之后版本同签名，可直接覆盖安装（v3.0.58 及更早版本仍需先卸载）。
@@ -43,27 +39,27 @@
 
 ## 下载与安装
 
-**当前版本：[v4.2.164](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.164)**，发布于 2026-12-18。
+**当前版本：[v4.2.165](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/tag/v4.2.165)**，发布于 2026-12-18。
 
-在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.164.apk`，或直接点：
-[下载 v4.2.164](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.164/WBOX-v4.2.164.apk)。
+在 [Releases](https://github.com/wgsjjj/LibreTV-AndroidTV/releases) 页面下载 `WBOX-v4.2.165.apk`，或直接点：
+[下载 v4.2.165](https://github.com/wgsjjj/LibreTV-AndroidTV/releases/download/v4.2.165/WBOX-v4.2.165.apk)。
 
 拷贝到 U 盘插到电视上安装，或用 adb 安装：
 
 ```
-adb install WBOX-v4.2.164.apk
+adb install WBOX-v4.2.165.apk
 ```
 
-- 版本：`4.2.164`（versionCode `593`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
+- 版本：`4.2.165`（versionCode `594`），约 28.7 MB，Android 7.0 及以上，`arm64-v8a` / `armeabi-v7a`
 - 签名 SHA-256：`b394497804fa5aae22dabc1ea8b2602ab148e96cb261fd2d203d11a9e5cc5773`
-- 文件 SHA-256：`241d15c6a2d3a071c8b88094e1284d259ab317f2d1ad26efb44367574422bf86`
+- 文件 SHA-256：`d843b0afb86421340100ae544969b1b565e2cd1eea2a911453f20e9ffb21a620`
 
 > ⚠️ **签名从 v4.1.4 起换过**（原来那把密钥已丢失，无法继续沿用）。
 > Android 不允许签名不同的包覆盖安装，所以**从 v3.0.58 及更早版本升级必须先卸载旧版**：
 >
 > ```
 > adb uninstall com.wbox.tv
-> adb install WBOX-v4.2.164.apk
+> adb install WBOX-v4.2.165.apk
 > ```
 >
 > 在电视上卸载同理。**卸载会清掉已配置的订阅源**，装好后需要重新添加一次。
